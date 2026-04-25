@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유하숙 | 클래식 필라테스 강사</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+KR:wght@300;400;500&family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#111111;
+  --bg2:#1a1a1a;
+  --bg3:#212121;
+  --gold:#c8a97e;
+  --gold-light:#e2caaa;
+  --text:#ede8e0;
+  --muted:#9a8e82;
+  --soft:#6e6259;
+  --border:rgba(200,169,126,0.2);
+  --border2:rgba(200,169,126,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);font-weight:300;line-height:1.7}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(14,14,14,0.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:820px;margin:0 auto;
+  display:flex;align-items:center;
+  padding:0 1rem;height:58px;gap:0.8rem;
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;letter-spacing:0.18em;
+  color:var(--gold);text-decoration:none;
+  white-space:nowrap;flex-shrink:0;
+}
+.nav-tabs{
+  display:flex;list-style:none;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  gap:0.3rem;padding:0.6rem 0;
+  flex:1;justify-content:flex-end;
+}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-tabs li a{
+  display:flex;align-items:center;
+  padding:0.3rem 0.85rem;
+  font-size:0.72rem;letter-spacing:0.1em;
+  color:var(--muted);text-decoration:none;
+  white-space:nowrap;cursor:pointer;
+  border-radius:100px;
+  border:1px solid transparent;
+  transition:all 0.22s;
+}
+.nav-tabs li a:hover{
+  color:var(--gold-light);
+  border-color:var(--border);
+  background:rgba(200,169,126,0.07);
+}
+.nav-tabs li a.active{
+  color:var(--bg);
+  background:var(--gold);
+  border-color:var(--gold);
+  font-weight:400;
+}
+
+/* ── COMMON ── */
+section{padding-top:58px}
+.wrap{max-width:680px;margin:0 auto;padding:4rem 1.4rem;text-align:center}
+.section-label{
+  font-size:0.65rem;letter-spacing:0.3em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:1rem;
+}
+.section-h{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.7rem,5vw,2.4rem);
+  font-weight:300;color:var(--text);
+  line-height:1.25;margin-bottom:0.4rem;
+}
+.section-h em{font-style:italic;color:var(--gold)}
+.gold-bar{width:32px;height:1px;background:var(--gold);margin:1.4rem auto 2.4rem}
+.body-text{font-size:0.88rem;line-height:2.1;color:var(--muted)}
+
+/* ── HERO ── */
+#소개{min-height:100vh;display:flex;flex-direction:column}
+.hero-img-wrap{position:relative;overflow:hidden;max-height:420px}
+.hero-img-wrap img{width:100%;height:52vw;max-height:420px;object-fit:cover;object-position:center top;display:block;filter:brightness(0.42)}
+.hero-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:2rem 1.5rem;
+  background:linear-gradient(transparent,rgba(14,14,14,0.75));
+  text-align:center;
+}
+.hero-overlay .ol{font-size:0.65rem;letter-spacing:0.3em;color:var(--gold);margin-bottom:0.5rem}
+.hero-overlay h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,9vw,4rem);
+  font-weight:300;color:var(--text);letter-spacing:0.04em;line-height:1.1;
+}
+.hero-overlay .en{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1rem;
+  color:var(--gold);letter-spacing:0.22em;margin-top:0.4rem;display:block;
+}
+.hero-body{flex:1}
+.hero-body .wrap{padding-top:3rem;padding-bottom:4rem}
+
+.badge-row{display:flex;flex-wrap:wrap;gap:0.45rem;justify-content:center;margin-bottom:2.5rem}
+.badge{
+  font-size:0.68rem;letter-spacing:0.1em;padding:0.32rem 0.9rem;
+  border:1px solid var(--border);color:var(--gold);border-radius:100px;
+}
+
+.info-panel{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:14px;padding:1.5rem 1.6rem;margin-bottom:1.2rem;
+}
+.info-panel .ip-label{font-size:0.63rem;letter-spacing:0.22em;color:var(--gold);margin-bottom:0.6rem}
+.info-panel .ip-name{font-size:1.05rem;font-weight:400;color:var(--text);margin-bottom:0.35rem}
+.info-panel .ip-addr{font-size:0.83rem;color:var(--muted);line-height:1.85}
+
+.intro-box{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:14px;padding:1.6rem 1.6rem;
+}
+.intro-box .ib-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:400;color:var(--gold-light);
+  margin-bottom:0.8rem;letter-spacing:0.04em;
+}
+.intro-box p{font-size:0.86rem;line-height:2.1;color:var(--muted)}
+
+/* ── 경력 ── */
+#경력{background:var(--bg)}
+.level-box{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:14px;padding:2rem;margin-bottom:2.5rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+}
+.lv-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.6rem;font-weight:300;color:var(--gold);line-height:1;
+}
+.lv-sub{font-size:0.65rem;letter-spacing:0.22em;color:var(--muted)}
+
+.timeline{display:flex;flex-direction:column;gap:0;text-align:left}
+.tl-item{
+  display:flex;flex-direction:column;gap:0.4rem;
+  padding:1.5rem 0;border-bottom:1px solid var(--border2);
+  text-align:center;
+}
+.tl-item:last-child{border-bottom:none}
+.tl-title{font-size:0.95rem;font-weight:400;color:var(--text);letter-spacing:0.03em}
+.tl-desc{font-size:0.83rem;line-height:1.9;color:var(--muted)}
+.tl-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  margin:0 auto 0.2rem;opacity:0.7;
+}
+
+/* ── 갤러리 ── */
+#갤러리{background:var(--bg)}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:0.5rem;margin-top:0.5rem;
+}
+.gi{position:relative;overflow:hidden;border-radius:10px;background:var(--bg3)}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.45s ease;filter:brightness(0.72)}
+.gi:hover img{transform:scale(1.06)}
+.gi.wide{grid-column:span 2;aspect-ratio:16/7}
+.gi.tall{aspect-ratio:3/4}
+.gi.sq{aspect-ratio:1}
+.govl{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0.8rem 1rem;background:linear-gradient(transparent 55%,rgba(0,0,0,0.55))}
+.govl span{font-size:0.65rem;letter-spacing:0.2em;color:rgba(255,255,255,0.65)}
+.gallery-note{font-size:0.73rem;color:var(--soft);text-align:center;margin-top:1rem;letter-spacing:0.05em}
+
+/* ── 연락처 ── */
+#연락처{background:var(--bg2)}
+.contact-icon{width:48px;height:48px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 1.8rem}
+.contact-icon svg{width:20px;height:20px;fill:var(--gold)}
+.contact-btn{
+  display:inline-block;padding:0.88rem 2.2rem;
+  border:1px solid var(--gold);color:var(--gold);
+  font-size:0.8rem;letter-spacing:0.14em;text-decoration:none;
+  border-radius:100px;transition:all 0.25s;
+}
+.contact-btn:hover{background:var(--gold);color:var(--bg)}
+.contact-email{display:block;margin-top:1.2rem;font-size:0.83rem;color:var(--muted);text-decoration:none;letter-spacing:0.06em}
+.contact-email:hover{color:var(--gold-light)}
+
+/* ── 스튜디오 ── */
+#스튜디오{background:var(--bg)}
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-top:1rem}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.2rem;text-align:center}
+.sc .slb{font-size:0.62rem;letter-spacing:0.22em;color:var(--gold);margin-bottom:0.45rem}
+.sc .slv{font-size:0.84rem;color:var(--text);line-height:1.75}
+.sc.full{grid-column:span 2}
+.map-box{
+  grid-column:span 2;background:var(--bg3);
+  border:1px solid var(--border);border-radius:10px;
+  height:170px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0.55rem;
+}
+.map-box svg{width:24px;height:24px;fill:var(--gold);opacity:0.4}
+.map-box span{font-size:0.76rem;color:var(--muted)}
+.map-box a{font-size:0.72rem;color:var(--gold);text-decoration:none;opacity:0.8}
+.map-box a:hover{opacity:1}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg);border-top:1px solid var(--border2);
+  text-align:center;padding:2rem 1.5rem;
+}
+footer p{font-size:0.7rem;color:var(--soft);letter-spacing:0.08em}
+
+/* ── RESPONSIVE ── */
+@media(min-width:600px){
+  .nav-logo{font-size:1.05rem}
+  .nav-tabs li a{font-size:0.75rem;padding:0.32rem 1rem}
+  .wrap{padding:5rem 2rem}
+  .intro-box p,.body-text{font-size:0.9rem}
+  .hero-img-wrap img{height:44vw}
+}
+@media(max-width:400px){
+  .nav-logo{font-size:0.85rem;letter-spacing:0.1em}
+  .nav-tabs li a{padding:0.28rem 0.65rem;font-size:0.68rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#소개">RYU HA SUK</a>
+    <ul class="nav-tabs">
+      <li><a href="#소개" class="active">소개</a></li>
+      <li><a href="#경력">경력</a></li>
+      <li><a href="#갤러리">갤러리</a></li>
+      <li><a href="#연락처">연락처</a></li>
+      <li><a href="#스튜디오">스튜디오</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- 소개 -->
+<section id="소개">
+  <div class="hero-img-wrap">
+    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=900&q=80&fit=crop" alt="클래식 필라테스">
+    <div class="hero-overlay">
+      <p class="ol">Classical Pilates Instructor</p>
+      <h1>유하숙</h1>
+      <span class="en">Ryu Ha Suk</span>
+    </div>
+  </div>
+  <div class="hero-body">
+    <div class="wrap">
+      <p class="body-text">
+        몸의 중심을 바로잡고,<br>
+        균형 잡힌 움직임을 통해 진정한 웰니스를 경험하도록 안내합니다.<br>
+        로마나 필라테스의 전통을 기반으로 한 클래식 필라테스를 지도합니다.
+      </p>
+      <div class="gold-bar"></div>
+      <div class="badge-row">
+        <span class="badge">클래식 필라테스</span>
+        <span class="badge">로마나 필라테스</span>
+        <span class="badge">레벨 5</span>
+      </div>
+      <div class="info-panel">
+        <p class="ip-label">CURRENT STUDIO</p>
+        <p class="ip-name">가비필라테스스튜디오</p>
+        <p class="ip-addr">서울 서초구 반포동 701-17<br>논현역 6번출구에서 도보 300m</p>
+      </div>
+      <div class="intro-box">
+        <p class="ib-title">클래식 필라테스란?</p>
+        <p>조셉 필라테스가 창시한 원형 메서드를 계승한 클래식 필라테스는 정렬·호흡·집중·제어·정밀성·흐름의 6가지 원칙을 바탕으로 몸 전체의 균형과 기능적 움직임을 회복합니다. 화려한 동작보다 정확한 수행과 내적인 강함을 추구합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 경력 -->
+<section id="경력">
+  <div class="wrap">
+    <p class="section-label">Career</p>
+    <h2 class="section-h">이력 &amp; 자격</h2>
+    <div class="gold-bar"></div>
+    <div class="level-box">
+      <div class="lv-num">Lv. 5</div>
+      <div class="lv-sub">ROMANA'S PILATES CERTIFICATION</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-title">로마나 필라테스 레벨 5 취득</p>
+        <p class="tl-desc">로마나 크리자노프스카의 정통 메서드를 기반으로 한<br>최고 수준의 클래식 필라테스 자격 취득</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-title">해외 연수</p>
+        <p class="tl-desc">미국·유럽 등 필라테스 본고장에서의 집중 해외 연수 다수 이수</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-title">세미나 &amp; 워크샵</p>
+        <p class="tl-desc">국내외 필라테스 세미나 및 전문가 워크샵 지속 참여<br>최신 트렌드와 기술 역량을 꾸준히 업데이트 중</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-title">가비필라테스스튜디오 재직 중</p>
+        <p class="tl-desc">서울 서초구 가비필라테스스튜디오에서 강사로 활동 중</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 갤러리 -->
+<section id="갤러리">
+  <div class="wrap">
+    <p class="section-label">Gallery</p>
+    <h2 class="section-h">사진 &amp; 영상</h2>
+    <div class="gold-bar"></div>
+    <div class="gallery-grid">
+      <div class="gi wide">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80&fit=crop" alt="수업">
+        <div class="govl"><span>CLASS</span></div>
+      </div>
+      <div class="gi tall">
+        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80&fit=crop" alt="리포머">
+        <div class="govl"><span>REFORMER</span></div>
+      </div>
+      <div class="gi tall">
+        <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b6?w=600&q=80&fit=crop" alt="포즈">
+        <div class="govl"><span>POSE</span></div>
+      </div>
+      <div class="gi sq">
+        <img src="https://images.unsplash.com/photo-1601925228239-26de78da0cf8?w=600&q=80&fit=crop" alt="스튜디오">
+        <div class="govl"><span>STUDIO</span></div>
+      </div>
+      <div class="gi sq">
+        <img src="https://images.unsplash.com/photo-1552196563-55cd4e45efb3?w=600&q=80&fit=crop" alt="세미나">
+        <div class="govl"><span>SEMINAR</span></div>
+      </div>
+    </div>
+    <p class="gallery-note">※ 실제 수업·자격증 사진으로 교체 예정</p>
+  </div>
+</section>
+
+<!-- 연락처 -->
+<section id="연락처">
+  <div class="wrap">
+    <div class="contact-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </div>
+    <p class="section-label">Contact</p>
+    <h2 class="section-h">함께 <em>시작해요</em></h2>
+    <div class="gold-bar"></div>
+    <p class="body-text">
+      수업 문의, 스케줄 조율, 그 외 궁금하신 점은<br>
+      언제든 이메일로 편하게 연락 주세요.<br>
+      빠르게 답변 드리겠습니다.
+    </p>
+    <br><br>
+    <a class="contact-btn" href="mailto:pop0415@naver.com">이메일 보내기</a>
+    <a class="contact-email" href="mailto:pop0415@naver.com">pop0415@naver.com</a>
+  </div>
+</section>
+
+<!-- 스튜디오 -->
+<section id="스튜디오">
+  <div class="wrap">
+    <p class="section-label">Studio</p>
+    <h2 class="section-h">근무지</h2>
+    <div class="gold-bar"></div>
+    <div class="studio-grid">
+      <div class="sc">
+        <p class="slb">STUDIO</p>
+        <p class="slv">가비필라테스스튜디오</p>
+      </div>
+      <div class="sc">
+        <p class="slb">ACCESS</p>
+        <p class="slv">논현역 6번출구<br>도보 300m</p>
+      </div>
+      <div class="sc full">
+        <p class="slb">ADDRESS</p>
+        <p class="slv">서울특별시 서초구 반포동 701-17</p>
+      </div>
+      <div class="map-box">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>서울 서초구 반포동 701-17</span>
+        <a href="https://map.naver.com/v5/search/가비필라테스스튜디오" target="_blank">네이버 지도에서 보기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Ryu Ha Suk · Classical Pilates Instructor</p>
+</footer>
+
+<script>
+const sections=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nav-tabs a');
+function setActive(){
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-70)cur=s.id});
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+}
+window.addEventListener('scroll',setActive,{passive:true});
+setActive();
+</script>
+</body>
+</html>
